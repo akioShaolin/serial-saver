@@ -1,0 +1,3 @@
+# Dados sintéticos de bancada; não são um registro histórico.
+bancada: amostra 01
+bancada: amostra 02

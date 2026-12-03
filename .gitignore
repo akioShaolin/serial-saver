@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Saídas locais e acervo privado; o único texto de exemplo é sintético.
+*.txt
+!requirements.txt
+!examples/synthetic-capture.txt
+*.csv
+*.xlsx
+*.log
+*.zip
+*.bin
+*.pcap*
+*.jpg
+*.jpeg
+*.png
+*.webp
+captures/
+dumps/
+private/
+reports/
+archive/
+/fotos/
+/py1.Serial saver/
