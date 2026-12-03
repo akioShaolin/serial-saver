@@ -1,17 +1,13 @@
 # SERIAL SAVER
 
-Eu conseguia ver os quadros Modbus no monitor serial da Arduino IDE, mas
-guardar um trecho mais longo era outra história. A tela continuava rolando,
-e a seleção se perdia na hora de copiar. O [RS485 Sniffer][sniffer] já
-mandava o tráfego para o computador como texto. Faltava um jeito de guardar
-essa saída para ler com calma depois.
+Utilitário de linha de comando em Python para gravar a saída de uma
+porta serial em um arquivo de texto. O [RS485 Sniffer][sniffer] imprimia
+os bytes observados como hexadecimal; o SERIAL SAVER guardava esse
+texto para análise posterior. O script usa [pySerial][pyserial] e não
+decodifica nem retransmite quadros Modbus.
 
-Eu já usava um adaptador USB–TTL com FT232 para gravar o ESP8266 de um
-[SolarView uBox][solarview]. Instalar outro programa gráfico no computador
-de trabalho não era simples, então, com ajuda de uma IA, fiz um script em
-Python com [pySerial][pyserial]. Ele abre a porta, acumula o texto que chega
-e grava quando eu peço. A observação do RS485 ficava a cargo do hardware e
-do firmware: o script não interpreta Modbus nem age como intermediário.
+Para saber por que a ferramenta surgiu e o que apareceu nas capturas,
+leia o [relato do autor](RELATO_DO_AUTOR.md).
 
 ## Instalação e uso
 
@@ -73,26 +69,20 @@ aos dados recebidos: quando aparecem na captura, vieram do emissor.
   `save`. Também passei a encerrar a leitura ao fechar a entrada padrão.
   A estrutura original, com dois fluxos e gravação por comando, permanece.
 
-## O que guardei com a ferramenta
+## Documentação e ensaios
 
-Usei o script para registrar o que a bancada enviava durante a extração da
-EEPROM de um SolarView e para rever quadros de inversores operando em
-paralelo. Também houve investigações com medidores DTSU666 e uma visita
-de campo com enlaces longos de RS485 e conversores para fibra óptica.
-O [histórico](docs/history.md) separa essas experiências e explica onde
-entrou o [Modbus Reader / Writer][reader], que efetivamente enviava
-consultas em alguns testes.
+- [Histórico técnico dos ensaios](docs/history.md): arranjo de teste,
+  investigações e referências.
+- [Recortes históricos e comparações](examples/leituras-historicas.md):
+  fragmentos selecionados da EEPROM, das capturas FC17 e do DTSU666.
+- [Modbus Reader / Writer][reader]: ferramenta usada para enviar consultas
+  nos ensaios de leitura ativa.
 
-O projeto fica como registro histórico. Ele ajudou a formar o modo de
-trabalhar que depois apareceu no [tr_serialProxy][proxy], uma ferramenta
-que também retransmite dados. Isso descreve a influência, não uma
-afirmação de reaproveitamento do código.
+O SERIAL SAVER é um registro histórico. O [tr_serialProxy][proxy] retomou
+a ideia de registrar o tráfego e também passou a retransmiti-lo.
 
 ## Exemplos, privacidade e licença
 
-- [Saída sintética de bancada](examples/synthetic-capture.txt): exemplo do
-  texto que poderia chegar pela serial; não abre uma porta e não reproduz
-  uma captura real.
 - [Interpretador experimental](experiments/eeprom-interpreter/README.md):
   tentativa independente de explorar blocos de um hexdump, não um
   decodificador confirmado.
@@ -107,7 +97,6 @@ Veja também a página do [SERIAL SAVER na Galeria -2048][galeria].
 
 [galeria]: https://www.galeria-2048.com.br/projetos/serial-saver/
 [sniffer]: https://www.galeria-2048.com.br/projetos/sniffer-rs485/
-[solarview]: https://www.galeria-2048.com.br/artigos/solarview-ubox/
 [reader]: https://www.galeria-2048.com.br/projetos/modbus-reader-writer/
 [proxy]: https://www.galeria-2048.com.br/projetos/tr-serial-proxy/
 [pyserial]: https://pyserial.readthedocs.io/en/latest/pyserial_api.html

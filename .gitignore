@@ -8,10 +8,9 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Saídas locais e acervo privado; o único texto de exemplo é sintético.
+# Saídas locais e acervo privado.
 *.txt
 !requirements.txt
-!examples/synthetic-capture.txt
 *.csv
 *.xlsx
 *.log
@@ -22,6 +21,8 @@ Thumbs.db
 *.jpeg
 *.png
 *.webp
+!/assets/imagens/eeprom-solarview.webp
+!/assets/imagens/face-weg-siw400g.webp
 captures/
 dumps/
 private/
